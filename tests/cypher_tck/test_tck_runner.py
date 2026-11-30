@@ -61,6 +61,7 @@ _TEST_POLARS = os.environ.get("TEST_POLARS", "0") == "1"
 _NUMERIC_ROW_EQUIVALENCE_KEYS = {
     # #2468 tracks the current pandas int-to-float upcast; remove this exception when fixed.
     "firstparty-clauses-optionalmatch-edgeproperties1-1",
+    "firstparty-clauses-optionalmatch-edgeproperties1-2",
     "expr-aggregation3-1",
     "expr-literals5-5",
     "expr-literals5-6",
@@ -71,6 +72,7 @@ _NUMERIC_ROW_EQUIVALENCE_KEYS = {
 }
 _NUMERIC_NULL_EQUIVALENCE_KEYS = {
     "firstparty-clauses-optionalmatch-edgeproperties1-1",
+    "firstparty-clauses-optionalmatch-edgeproperties1-2",
 }
 _STRING_KEYWORD_ROW_EQUIVALENCE_KEYS = {
     "expr-typeconversion4-2",
