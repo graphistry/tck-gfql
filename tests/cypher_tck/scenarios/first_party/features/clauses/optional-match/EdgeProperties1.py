@@ -38,7 +38,7 @@ EXPECTED_ROWS = [
         "n.id": "source",
         "properties(e)": "{weight: 7, note: 'connected', unrelated_edge: 'edge-secret'}",
         "keys(e)": ["weight", "note", "unrelated_edge"],
-        "size(keys(e))": 3.0,
+        "size(keys(e))": 3,
     },
     {
         "n.id": "target",
