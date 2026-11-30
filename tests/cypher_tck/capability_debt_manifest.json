@@ -39495,6 +39495,36 @@
     },
     {
       "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-optionalmatch-edgeproperties1-1",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "edge-properties",
+        "first-party",
+        "keys",
+        "optional-match",
+        "pygraphistry-2445",
+        "without-edge-id"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-optionalmatch-edgeproperties1-2",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "edge-properties",
+        "first-party",
+        "keys",
+        "optional-match",
+        "pygraphistry-2445",
+        "with-edge-id"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
       "key": "firstparty-clauses-with-scalarcarry1-1",
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",

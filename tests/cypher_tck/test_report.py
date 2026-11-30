@@ -140,7 +140,7 @@ def test_build_report_includes_gap_priority_sections() -> None:
     assert "Supported-subset correctness / failfast audit" in report
     assert (
         "Direct Cypher string-only scenarios (status/tagged): "
-        "1021 (rows 866, errors 155)"
+        "1023 (rows 868, errors 155)"
     ) in report
     assert "#45" in report
     assert "Representative tracked scenarios:" in report
