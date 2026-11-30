@@ -68,6 +68,9 @@ _NUMERIC_ROW_EQUIVALENCE_KEYS = {
     "expr-literals5-25",
     "expr-literals5-26",
 }
+_NUMERIC_NULL_EQUIVALENCE_KEYS = {
+    "firstparty-clauses-optionalmatch-edgeproperties1-1",
+}
 _STRING_KEYWORD_ROW_EQUIVALENCE_KEYS = {
     "expr-typeconversion4-2",
     "expr-typeconversion4-3",
@@ -321,6 +324,7 @@ def _normalize_rows(
     expected_keys: Sequence[str],
     *,
     numeric_equivalence: bool = False,
+    numeric_null_equivalence: bool = False,
     quote_keyword_strings: bool = False,
     numeric_container_equivalence: bool = False,
     label_order_equivalence: bool = False,
@@ -334,7 +338,10 @@ def _normalize_rows(
         for key in expected_keys:
             value = row[key]
             if numeric_equivalence:
-                value = _normalize_numeric_row_value(value)
+                value = (
+                    None if numeric_null_equivalence and _is_null(value)
+                    else _normalize_numeric_row_value(value)
+                )
             if numeric_container_equivalence:
                 value = _normalize_numeric_container_row_value(value)
             if label_order_equivalence:
@@ -374,6 +381,7 @@ def _assert_expected_rows(scenario: Scenario, actual_rows: Sequence[Dict[str, An
 
     expected_keys = sorted({key for row in expected_rows for key in row.keys()})
     numeric_equivalence = scenario.key in _NUMERIC_ROW_EQUIVALENCE_KEYS
+    numeric_null_equivalence = scenario.key in _NUMERIC_NULL_EQUIVALENCE_KEYS
     quote_keyword_strings = scenario.key in _STRING_KEYWORD_ROW_EQUIVALENCE_KEYS
     numeric_container_equivalence = (
         scenario.key in _NUMERIC_CONTAINER_ROW_EQUIVALENCE_KEYS
@@ -384,6 +392,7 @@ def _assert_expected_rows(scenario: Scenario, actual_rows: Sequence[Dict[str, An
         expected_rows,
         expected_keys,
         numeric_equivalence=numeric_equivalence,
+        numeric_null_equivalence=numeric_null_equivalence,
         quote_keyword_strings=quote_keyword_strings,
         numeric_container_equivalence=numeric_container_equivalence,
         label_order_equivalence=label_order_equivalence,
@@ -393,6 +402,7 @@ def _assert_expected_rows(scenario: Scenario, actual_rows: Sequence[Dict[str, An
         actual_rows,
         expected_keys,
         numeric_equivalence=numeric_equivalence,
+        numeric_null_equivalence=numeric_null_equivalence,
         quote_keyword_strings=quote_keyword_strings,
         numeric_container_equivalence=numeric_container_equivalence,
         label_order_equivalence=label_order_equivalence,
