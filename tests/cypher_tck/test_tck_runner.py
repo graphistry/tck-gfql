@@ -59,6 +59,7 @@ def _check_polars() -> bool:
 _HAS_POLARS = _check_polars()
 _TEST_POLARS = os.environ.get("TEST_POLARS", "0") == "1"
 _NUMERIC_ROW_EQUIVALENCE_KEYS = {
+    # #2468 tracks the current pandas int-to-float upcast; remove this exception when fixed.
     "firstparty-clauses-optionalmatch-edgeproperties1-1",
     "expr-aggregation3-1",
     "expr-literals5-5",
