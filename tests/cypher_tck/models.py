@@ -9,7 +9,7 @@ class GraphFixture:
     node_id: str = "id"
     src: str = "src"
     dst: str = "dst"
-    edge_id: str = "edge_id"
+    edge_id: Optional[str] = "edge_id"
     node_columns: Tuple[str, ...] = ("id", "labels")
     edge_columns: Tuple[str, ...] = ("src", "dst", "edge_id", "type")
 
