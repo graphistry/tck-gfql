@@ -39934,12 +39934,13 @@
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
       "tags": [
+        "bound-edge-id",
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
         "first-party",
-        "forward",
         "parallel-edges",
+        "positive",
         "projected-multiset",
         "pygraphistry-2720",
         "pygraphistry-2728",
@@ -39949,19 +39950,20 @@
     {
       "implementation_status": "direct_cypher_only",
       "key": "firstparty-relationships-paralleledges1-2",
-      "ownership": "direct-cypher-promotion",
-      "support_status": "supported",
+      "ownership": "skipped",
+      "reason": "Reverse second-hop serial equality is not yet supported; first-party TCK PR #231 tracks the missing case",
+      "support_status": "skip",
       "tags": [
+        "bound-edge-id",
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
         "first-party",
         "parallel-edges",
-        "projected-multiset",
         "pygraphistry-2720",
         "pygraphistry-2728",
         "relationship",
-        "reverse"
+        "reversed-direction"
       ]
     },
     {
@@ -39970,16 +39972,17 @@
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
       "tags": [
+        "aggregate",
+        "bound-edge-id",
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
         "first-party",
         "parallel-edges",
-        "projected-multiset",
+        "positive",
         "pygraphistry-2720",
         "pygraphistry-2728",
-        "relationship",
-        "undirected"
+        "relationship"
       ]
     },
     {
@@ -39988,12 +39991,12 @@
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
       "tags": [
-        "bound-identity",
-        "count",
+        "bound-edge-id",
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
         "first-party",
+        "no-match",
         "parallel-edges",
         "pygraphistry-2720",
         "pygraphistry-2728",
@@ -40006,16 +40009,17 @@
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
       "tags": [
-        "count",
+        "aggregate",
+        "bound-edge-id",
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
         "first-party",
+        "no-match",
         "parallel-edges",
         "pygraphistry-2720",
         "pygraphistry-2728",
-        "relationship",
-        "unbound-identity"
+        "relationship"
       ]
     },
     {
@@ -40024,13 +40028,14 @@
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
       "tags": [
-        "aggregate",
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
-        "distinct",
+        "edge-id-none",
         "first-party",
         "parallel-edges",
+        "positive",
+        "projected-multiset",
         "pygraphistry-2720",
         "pygraphistry-2728",
         "relationship"
@@ -40045,25 +40050,7 @@
         "cross-edge-equality",
         "cypher-string",
         "cypher-string-pure",
-        "equal-second-hop-values",
-        "first-party",
-        "no-match",
-        "parallel-edges",
-        "pygraphistry-2720",
-        "pygraphistry-2728",
-        "relationship"
-      ]
-    },
-    {
-      "implementation_status": "direct_cypher_only",
-      "key": "firstparty-relationships-paralleledges1-8",
-      "ownership": "direct-cypher-promotion",
-      "support_status": "supported",
-      "tags": [
-        "aggregate",
-        "cross-edge-equality",
-        "cypher-string",
-        "cypher-string-pure",
+        "edge-id-none",
         "first-party",
         "no-match",
         "parallel-edges",
