@@ -39930,6 +39930,150 @@
     },
     {
       "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-1",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "forward",
+        "parallel-edges",
+        "projected-multiset",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-2",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "parallel-edges",
+        "projected-multiset",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship",
+        "reverse"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-3",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "parallel-edges",
+        "projected-multiset",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship",
+        "undirected"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-4",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "bound-identity",
+        "count",
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "parallel-edges",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-5",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "count",
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "parallel-edges",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship",
+        "unbound-identity"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-6",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "aggregate",
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "distinct",
+        "first-party",
+        "parallel-edges",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-7",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "equal-second-hop-values",
+        "first-party",
+        "no-match",
+        "parallel-edges",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-8",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "aggregate",
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "no-match",
+        "parallel-edges",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
       "key": "firstparty-typed-schema1-1",
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
