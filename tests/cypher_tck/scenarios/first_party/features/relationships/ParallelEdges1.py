@@ -19,6 +19,12 @@ POSITIVE_EDGES = [
     {"src": 1, "dst": 2, "edge_id": 102, "type": "LINK", "t": 1},
     {"src": 1, "dst": 3, "edge_id": 103, "type": "LINK", "t": 1},
 ]
+POSITIVE_REVERSE_EDGES = [
+    {"src": 0, "dst": 1, "edge_id": 100, "type": "LINK", "t": 1},
+    {"src": 0, "dst": 1, "edge_id": 101, "type": "LINK", "t": 2},
+    {"src": 2, "dst": 1, "edge_id": 102, "type": "LINK", "t": 1},
+    {"src": 3, "dst": 1, "edge_id": 103, "type": "LINK", "t": 1},
+]
 NEGATIVE_EDGES = [
     {"src": 0, "dst": 1, "edge_id": 100, "type": "LINK", "t": 1},
     {"src": 0, "dst": 1, "edge_id": 101, "type": "LINK", "t": 2},
@@ -42,6 +48,19 @@ NEGATIVE_BOUND = GraphFixture(
 POSITIVE_UNBOUND = GraphFixture(
     nodes=NODES,
     edges=[{key: value for key, value in edge.items() if key != "edge_id"} for edge in POSITIVE_EDGES],
+    node_columns=NODE_COLUMNS,
+    edge_columns=("src", "dst", "type", "t"),
+    edge_id=None,
+)
+POSITIVE_REVERSE_BOUND = GraphFixture(
+    nodes=NODES,
+    edges=POSITIVE_REVERSE_EDGES,
+    node_columns=NODE_COLUMNS,
+    edge_columns=EDGE_COLUMNS,
+)
+POSITIVE_REVERSE_UNBOUND = GraphFixture(
+    nodes=NODES,
+    edges=[{key: value for key, value in edge.items() if key != "edge_id"} for edge in POSITIVE_REVERSE_EDGES],
     node_columns=NODE_COLUMNS,
     edge_columns=("src", "dst", "type", "t"),
     edge_id=None,
@@ -101,24 +120,17 @@ SCENARIOS = [
         graph=POSITIVE_BOUND,
         tags=("bound-edge-id", "positive", "projected-multiset"),
     ),
-    Scenario(
+    _scenario(
         key="firstparty-relationships-paralleledges1-2",
-        scenario="[2] Reversed second-hop cross-edge equality is an explicit gap",
-        feature_path=FEATURE_PATH,
+        scenario="[2] Reversed second-hop cross-edge equality matches both parallel edges",
         cypher=(
             "MATCH (a)-[r1]->(n)<-[r2]-(c) "
             "WHERE a.id = 0 AND n.id = 1 AND r1.t = r2.t "
             "RETURN r1.t AS value"
         ),
-        graph=POSITIVE_BOUND,
         expected=Expected(rows=[{"value": 1}, {"value": 1}], ordered=False),
-        gfql=None,
-        status="skip",
-        reason=(
-            "Reverse second-hop serial equality is not yet supported; "
-            "first-party TCK PR #231 tracks the missing case"
-        ),
-        tags=TAGS + ("bound-edge-id", "reversed-direction"),
+        graph=POSITIVE_REVERSE_BOUND,
+        tags=("bound-edge-id", "positive", "reversed-direction"),
     ),
     _scenario(
         key="firstparty-relationships-paralleledges1-3",
@@ -179,5 +191,17 @@ SCENARIOS = [
         expected=Expected(rows=[]),
         graph=NEGATIVE_UNBOUND,
         tags=("edge-id-none", "no-match"),
+    ),
+    _scenario(
+        key="firstparty-relationships-paralleledges1-8",
+        scenario="[8] Reversed second-hop equality works without a bound edge identity",
+        cypher=(
+            "MATCH (a)-[r1]->(n)<-[r2]-(c) "
+            "WHERE a.id = 0 AND n.id = 1 AND r1.t = r2.t "
+            "RETURN r1.t AS value"
+        ),
+        expected=Expected(rows=[{"value": 1}, {"value": 1}], ordered=False),
+        graph=POSITIVE_REVERSE_UNBOUND,
+        tags=("edge-id-none", "positive", "reversed-direction"),
     ),
 ]

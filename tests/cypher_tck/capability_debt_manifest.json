@@ -39950,9 +39950,8 @@
     {
       "implementation_status": "direct_cypher_only",
       "key": "firstparty-relationships-paralleledges1-2",
-      "ownership": "skipped",
-      "reason": "Reverse second-hop serial equality is not yet supported; first-party TCK PR #231 tracks the missing case",
-      "support_status": "skip",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "bound-edge-id",
         "cross-edge-equality",
@@ -39960,6 +39959,7 @@
         "cypher-string-pure",
         "first-party",
         "parallel-edges",
+        "positive",
         "pygraphistry-2720",
         "pygraphistry-2728",
         "relationship",
@@ -40057,6 +40057,25 @@
         "pygraphistry-2720",
         "pygraphistry-2728",
         "relationship"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-relationships-paralleledges1-8",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cross-edge-equality",
+        "cypher-string",
+        "cypher-string-pure",
+        "edge-id-none",
+        "first-party",
+        "parallel-edges",
+        "positive",
+        "pygraphistry-2720",
+        "pygraphistry-2728",
+        "relationship",
+        "reversed-direction"
       ]
     },
     {
