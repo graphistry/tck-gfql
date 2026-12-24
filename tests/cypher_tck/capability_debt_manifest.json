@@ -39560,6 +39560,58 @@
     },
     {
       "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-groupednode1-1",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "grouped-node-properties",
+        "pygraphistry-2946"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-groupednode1-2",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "grouped-node-properties",
+        "pygraphistry-2946"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-groupednode1-3",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "grouped-node-properties",
+        "pygraphistry-2946"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-groupednode1-4",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "grouped-node-properties",
+        "pygraphistry-2946"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
       "key": "firstparty-clauses-optionalmatch-edgeproperties1-1",
       "ownership": "direct-cypher-promotion",
       "support_status": "supported",
@@ -39586,6 +39638,58 @@
         "optional-match",
         "pygraphistry-2445",
         "with-edge-id"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-optionalwhere1-1",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "optional-match-cross-alias-where",
+        "pygraphistry-2947"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-optionalwhere1-2",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "optional-match-cross-alias-where",
+        "pygraphistry-2947"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-optionalwhere1-3",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "optional-match-cross-alias-where",
+        "pygraphistry-2947"
+      ]
+    },
+    {
+      "implementation_status": "direct_cypher_only",
+      "key": "firstparty-clauses-optionalwhere1-4",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
+      "tags": [
+        "cypher-string",
+        "cypher-string-pure",
+        "first-party",
+        "optional-match-cross-alias-where",
+        "pygraphistry-2947"
       ]
     },
     {
