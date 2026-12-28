@@ -40612,31 +40612,31 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "match-where6-6",
-      "ownership": "optional-match-null-extension",
-      "reason": "OPTIONAL MATCH semantics, variable comparisons, and row projections are not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "comparison",
+        "cypher-string",
+        "cypher-string-pure",
         "join",
         "match-where",
-        "optional-match",
-        "xfail"
+        "optional-match"
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "match-where6-7",
-      "ownership": "optional-match-null-extension",
-      "reason": "OPTIONAL MATCH semantics, variable comparisons, and row projections are not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "comparison",
+        "cypher-string",
+        "cypher-string-pure",
         "join",
         "match-where",
-        "optional-match",
-        "xfail"
+        "optional-match"
       ]
     },
     {
@@ -42080,16 +42080,16 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "match7-2",
-      "ownership": "optional-match-null-extension",
-      "reason": "OPTIONAL MATCH semantics and row projections are not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
+        "cypher-string",
+        "cypher-string-pure",
         "match",
         "null",
-        "optional-match",
-        "xfail"
+        "optional-match"
       ]
     },
     {
@@ -42135,16 +42135,16 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "match7-23",
-      "ownership": "optional-match-null-extension",
-      "reason": "OPTIONAL MATCH semantics and label predicates on relationship endpoints are not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
+        "cypher-string",
+        "cypher-string-pure",
         "label",
         "match",
-        "optional-match",
-        "xfail"
+        "optional-match"
       ]
     },
     {
