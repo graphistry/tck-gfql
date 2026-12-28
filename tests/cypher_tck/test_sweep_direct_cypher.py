@@ -124,7 +124,7 @@ def test_build_report_includes_direct_cypher_metrics() -> None:
 def test_compute_direct_cypher_nonvalidation_details_are_sorted_and_focused(
     monkeypatch,
 ) -> None:
-    target_keys = {"expr-quantifier11-3-4", "usecase-countingsubgraphmatches1-1"}
+    target_keys = {"expr-quantifier11-3-4", "usecase-countingsubgraphmatches1-10"}
     scenarios = [
         scenario
         for scenario in SCENARIOS
@@ -140,7 +140,7 @@ def test_compute_direct_cypher_nonvalidation_details_are_sorted_and_focused(
         "DIRECT_CYPHER_NONVALIDATION_XFAIL_OUTCOME_BY_KEY",
         {
             "expr-quantifier11-3-4": "unexpected_success_expected_error",
-            "usecase-countingsubgraphmatches1-1": "success_wrong_rows",
+            "usecase-countingsubgraphmatches1-10": "success_wrong_rows",
         },
     )
 
@@ -154,10 +154,10 @@ def test_compute_direct_cypher_nonvalidation_details_are_sorted_and_focused(
             "detail for expr-quantifier11-3-4",
         ),
         (
-            "usecase-countingsubgraphmatches1-1",
+            "usecase-countingsubgraphmatches1-10",
             "success_wrong_rows",
             False,
-            "detail for usecase-countingsubgraphmatches1-1",
+            "detail for usecase-countingsubgraphmatches1-10",
         ),
     ]
 
