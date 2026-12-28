@@ -212,6 +212,10 @@ DIRECT_CYPHER_PROMOTED_FROM_XFAIL_MATCHES_EXPECTED_KEYS: Final[tuple[str, ...]] 
     "with-where3-3",
     "with2-1",
     "usecase-countingsubgraphmatches1-2",
+    "usecase-countingsubgraphmatches1-1",
+    "usecase-countingsubgraphmatches1-3",
+    "usecase-countingsubgraphmatches1-4",
+    "usecase-countingsubgraphmatches1-8",
 )
 DIRECT_CYPHER_XFAIL_MATCHES_EXPECTED_BASE_KEYS: Final[tuple[str, ...]] = (
     # Empty after tck-gfql#142: all tracked success_matches_expected xfails

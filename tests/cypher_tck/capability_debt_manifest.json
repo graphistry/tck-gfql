@@ -46494,16 +46494,15 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "usecase-countingsubgraphmatches1-1",
-      "ownership": "other-read-gaps",
-      "reason": "UseCases suite is not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "countingSubgraphMatches",
-        "meta-xfail",
-        "usecase",
-        "xfail"
+        "cypher-string",
+        "cypher-string-pure",
+        "usecase"
       ]
     },
     {
@@ -46545,29 +46544,27 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "usecase-countingsubgraphmatches1-3",
-      "ownership": "other-read-gaps",
-      "reason": "UseCases suite is not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "countingSubgraphMatches",
-        "meta-xfail",
-        "usecase",
-        "xfail"
+        "cypher-string",
+        "cypher-string-pure",
+        "usecase"
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "usecase-countingsubgraphmatches1-4",
-      "ownership": "grouped-match-aggregates",
-      "reason": "UseCases suite is not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "countingSubgraphMatches",
-        "meta-xfail",
-        "usecase",
-        "xfail"
+        "cypher-string",
+        "cypher-string-pure",
+        "usecase"
       ]
     },
     {
@@ -46610,16 +46607,15 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "usecase-countingsubgraphmatches1-8",
-      "ownership": "grouped-match-aggregates",
-      "reason": "UseCases suite is not supported",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "countingSubgraphMatches",
-        "meta-xfail",
-        "usecase",
-        "xfail"
+        "cypher-string",
+        "cypher-string-pure",
+        "usecase"
       ]
     },
     {
