@@ -2634,6 +2634,8 @@ DIRECT_CYPHER_PROMOTION_ROW_KEYS = {
     "return6-12",
     "match-where1-6",
     "match-where1-9",
+    "match-where2-2",
+    "with-where2-2",
     "return-orderby6-1",
     "return6-17",
     "usecase-countingsubgraphmatches1-2",

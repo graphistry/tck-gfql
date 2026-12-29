@@ -40407,17 +40407,17 @@
       ]
     },
     {
-      "implementation_status": "not_yet_implemented",
+      "implementation_status": "direct_cypher_only",
       "key": "match-where2-2",
-      "ownership": "other-read-gaps",
-      "reason": "the product Cypher parser rejects the numeric parameter names $1 and $2 (GFQLSyntaxError invalid-cypher-syntax)",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
         "and",
+        "cypher-string",
+        "cypher-string-pure",
         "match-where",
         "multi-var",
-        "params",
-        "xfail"
+        "params"
       ]
     },
     {
@@ -51479,18 +51479,17 @@
       ]
     },
     {
-      "implementation_status": "translated",
+      "implementation_status": "direct_cypher_only",
       "key": "with-where2-2",
-      "ownership": "row-pipeline-read-forms",
-      "reason": "the product Cypher parser rejects the numeric parameter names $1 and $2 (GFQLSyntaxError invalid-cypher-syntax)",
-      "support_status": "xfail",
+      "ownership": "direct-cypher-promotion",
+      "support_status": "supported",
       "tags": [
+        "cypher-string",
+        "cypher-string-pure",
         "multi-var",
         "params",
-        "target-table-ops",
         "where",
-        "with",
-        "xfail"
+        "with"
       ]
     },
     {

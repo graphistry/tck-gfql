@@ -50,6 +50,8 @@ DIRECT_CYPHER_PROMOTED_FROM_XFAIL_MATCHES_EXPECTED_KEYS: Final[tuple[str, ...]] 
     "expr-aggregation3-1",
     "match-where1-6",
     "match-where1-9",
+    "match-where2-2",
+    "with-where2-2",
     "return-orderby6-1",
     "return6-17",
     "expr-comparison2-6-3",
