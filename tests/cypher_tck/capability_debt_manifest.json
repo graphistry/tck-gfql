@@ -45164,15 +45164,15 @@
     {
       "implementation_status": "translated",
       "key": "return5-1",
-      "ownership": "other-read-gaps",
-      "reason": "DISTINCT aggregation and map/list projections are not supported",
-      "support_status": "xfail",
+      "ownership": "supported",
+      "support_status": "supported",
       "tags": [
         "aggregation",
+        "cypher-string",
+        "cypher-string-pure",
         "distinct",
         "return",
-        "target-table-ops",
-        "xfail"
+        "target-table-ops"
       ]
     },
     {
@@ -45192,31 +45192,31 @@
     {
       "implementation_status": "translated",
       "key": "return5-3",
-      "ownership": "other-read-gaps",
-      "reason": "DISTINCT aggregation and nested list projections are not supported",
-      "support_status": "xfail",
+      "ownership": "supported",
+      "support_status": "supported",
       "tags": [
         "aggregation",
+        "cypher-string",
+        "cypher-string-pure",
         "distinct",
         "list",
         "return",
-        "target-table-ops",
-        "xfail"
+        "target-table-ops"
       ]
     },
     {
       "implementation_status": "translated",
       "key": "return5-4",
-      "ownership": "other-read-gaps",
-      "reason": "DISTINCT aggregation and nested map/list projections are not supported",
-      "support_status": "xfail",
+      "ownership": "supported",
+      "support_status": "supported",
       "tags": [
         "aggregation",
+        "cypher-string",
+        "cypher-string-pure",
         "distinct",
         "map",
         "return",
-        "target-table-ops",
-        "xfail"
+        "target-table-ops"
       ]
     },
     {
