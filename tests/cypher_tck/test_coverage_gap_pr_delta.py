@@ -157,3 +157,85 @@ def test_main_suppresses_comment_when_no_priority_file_touched(tmp_path) -> None
     assert parsed["touched_priority_files"] == []
     assert "no requested priority files were touched" in markdown
     assert "should_comment=false" in github_output.read_text(encoding="utf-8")
+
+
+def test_main_lists_promoted_tests_that_fail_on_base_and_pass_on_head(tmp_path) -> None:
+    changed_files = tmp_path / "changed-files.txt"
+    base_report = tmp_path / "base-coverage.json"
+    head_report = tmp_path / "head-coverage.json"
+    output_json = tmp_path / "delta.json"
+    output_markdown = tmp_path / "delta.md"
+    comment_markdown = tmp_path / "comment.md"
+    target = "graphistry/compute/gfql/cypher/lowering.py"
+    changed_files.write_text(f"{target}\n", encoding="utf-8")
+
+    base_payload = _report(
+        _file_payload(target, coverage_percent=75.0, missing_ranges=[{"start": 10, "end": 10}])
+    )
+    base_payload["runner"] = {
+        "returncode": 1,
+        "failed_tests": [
+            "tests.cypher_tck.test_tck_runner::test_direct_cypher[Return5-1]",
+            "tests.cypher_tck.test_tck_runner::test_direct_cypher[Return5-2]",
+        ],
+    }
+    head_payload = _report(
+        _file_payload(target, coverage_percent=76.0, missing_ranges=[])
+    )
+    head_payload["runner"] = {"returncode": 0, "failed_tests": []}
+    _write_json(base_report, base_payload)
+    _write_json(head_report, head_payload)
+
+    coverage_gap_pr_delta.main(
+        [
+            "--base-report-json",
+            str(base_report),
+            "--head-report-json",
+            str(head_report),
+            "--changed-files",
+            str(changed_files),
+            "--json-output",
+            str(output_json),
+            "--markdown-output",
+            str(output_markdown),
+            "--comment-markdown",
+            str(comment_markdown),
+        ]
+    )
+
+    parsed = json.loads(output_json.read_text(encoding="utf-8"))
+    comment = comment_markdown.read_text(encoding="utf-8")
+
+    assert parsed["summary_counts"]["promoted_test_count"] == 2
+    assert parsed["promoted_tests"] == [
+        "tests.cypher_tck.test_tck_runner::test_direct_cypher[Return5-1]",
+        "tests.cypher_tck.test_tck_runner::test_direct_cypher[Return5-2]",
+    ]
+    assert "Promoted tests (failed on base, passed on head): `2`" in comment
+    assert "test_direct_cypher[Return5-1]" in comment
+
+
+def test_build_delta_omits_promoted_tests_when_head_runner_did_not_pass() -> None:
+    target = "graphistry/compute/gfql/cypher/lowering.py"
+    base_payload = _report(
+        _file_payload(target, coverage_percent=75.0, missing_ranges=[{"start": 10, "end": 10}])
+    )
+    base_payload["runner"] = {
+        "returncode": 1,
+        "failed_tests": [
+            "tests.cypher_tck.test_tck_runner::test_direct_cypher[Return5-1]",
+        ],
+    }
+    head_payload = _report(
+        _file_payload(target, coverage_percent=76.0, missing_ranges=[])
+    )
+    head_payload["runner"] = {"returncode": 1, "failed_tests": []}
+
+    delta = coverage_gap_pr_delta.build_delta(
+        base_report=base_payload,
+        head_report=head_payload,
+        changed_files=[target],
+    )
+
+    assert delta["summary_counts"]["promoted_test_count"] == 0
+    assert delta["promoted_tests"] == []

@@ -5,6 +5,8 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,6 +50,7 @@ PRIORITY_FILES = (
 class RunnerResult:
     returncode: int
     command: tuple[str, ...]
+    failed_tests: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -146,6 +149,45 @@ def _pythonpath_for(checkout_dir: Path, pygraphistry_path: Path | None) -> str:
     return os.pathsep.join(parts)
 
 
+def _parse_failed_tests_from_junitxml(junit_path: Path) -> tuple[str, ...]:
+    if not junit_path.is_file():
+        return ()
+    try:
+        tree = ET.parse(junit_path)
+    except ET.ParseError:
+        return ()
+    failed: set[str] = set()
+    for testcase in tree.iter("testcase"):
+        if testcase.find("failure") is None and testcase.find("error") is None:
+            continue
+        classname = (testcase.attrib.get("classname") or "").strip()
+        name = (testcase.attrib.get("name") or "").strip()
+        if classname and name:
+            failed.add(f"{classname}::{name}")
+        elif name:
+            failed.add(name)
+    return tuple(sorted(failed))
+
+
+def _existing_junitxml_path(
+    pytest_args: Sequence[str], checkout_dir: Path
+) -> Path | None:
+    junit_arg: str | None = None
+    index = 0
+    while index < len(pytest_args):
+        arg = pytest_args[index]
+        if arg.startswith(("--junitxml=", "--junit-xml=")):
+            junit_arg = arg.split("=", 1)[1]
+        elif arg in ("--junitxml", "--junit-xml") and index + 1 < len(pytest_args):
+            junit_arg = pytest_args[index + 1]
+            index += 1
+        index += 1
+    if not junit_arg:
+        return None
+    path = Path(junit_arg)
+    return path if path.is_absolute() else checkout_dir / path
+
+
 def run_scenarios_under_coverage(
     *,
     checkout_dir: Path,
@@ -158,23 +200,36 @@ def run_scenarios_under_coverage(
         raise ValueError("coverage target file list is empty")
 
     coverage_data.parent.mkdir(parents=True, exist_ok=True)
-    command = (
-        sys.executable,
-        "-m",
-        "coverage",
-        "run",
-        "--data-file",
-        str(coverage_data),
-        "--include",
-        _coverage_include_arg(target_files),
-        "-m",
-        "pytest",
-        *pytest_args,
-    )
+    existing_junit = _existing_junitxml_path(pytest_args, checkout_dir)
     env = os.environ.copy()
     env["PYTHONPATH"] = _pythonpath_for(checkout_dir, pygraphistry_path)
-    completed = subprocess.run(command, cwd=checkout_dir, env=env, check=False)
-    return RunnerResult(returncode=completed.returncode, command=tuple(command))
+
+    with tempfile.TemporaryDirectory(prefix="coverage-gap-junit-") as tmp_dir:
+        junit_path = (
+            existing_junit if existing_junit is not None else Path(tmp_dir) / "junit.xml"
+        )
+        extra_args = () if existing_junit is not None else (f"--junitxml={junit_path}",)
+        command = (
+            sys.executable,
+            "-m",
+            "coverage",
+            "run",
+            "--data-file",
+            str(coverage_data),
+            "--include",
+            _coverage_include_arg(target_files),
+            "-m",
+            "pytest",
+            *extra_args,
+            *pytest_args,
+        )
+        completed = subprocess.run(command, cwd=checkout_dir, env=env, check=False)
+        failed_tests = _parse_failed_tests_from_junitxml(junit_path)
+    return RunnerResult(
+        returncode=completed.returncode,
+        command=tuple(command),
+        failed_tests=failed_tests,
+    )
 
 
 def _line_ranges(lines: Iterable[int]) -> list[dict[str, int]]:
@@ -333,6 +388,7 @@ def build_report(
         "runner": {
             "command": list(runner.command) if runner is not None else [],
             "returncode": runner.returncode if runner is not None else None,
+            "failed_tests": list(runner.failed_tests) if runner is not None else [],
         },
         "summary_counts": {
             "file_count": len(file_payloads),
@@ -387,6 +443,11 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"- pygraphistry: `{pygraphistry_ref.get('branch', 'unknown')}` "
         f"`{str(pygraphistry_ref.get('commit', 'unknown'))[:12]}`",
         f"- Runner return code: `{runner.get('returncode')}`",
+    ]
+    failed_tests = runner.get("failed_tests")
+    if isinstance(failed_tests, Sequence) and not isinstance(failed_tests, (str, bytes)) and failed_tests:
+        lines.append(f"- Runner failed tests: `{len(failed_tests)}`")
+    lines.extend([
         "",
         "## Headline Counts",
         "",
@@ -398,7 +459,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "",
         "## Priority Files",
         "",
-    ]
+    ])
 
     priority_files = cast(Sequence[Mapping[str, Any]], report.get("priority_files", []))
     if priority_files:
@@ -432,6 +493,7 @@ def build_outputs(
     markdown_output: Path,
     pytest_args: Sequence[str],
     skip_run: bool = False,
+    allow_test_failures: bool = False,
 ) -> dict[str, Any]:
     pygraphistry_root = resolve_pygraphistry_root(pygraphistry_path)
     target_files = discover_target_files(pygraphistry_root)
@@ -444,7 +506,9 @@ def build_outputs(
             target_files=target_files,
             pytest_args=pytest_args,
         )
-        if runner.returncode != 0:
+        if runner.returncode != 0 and not (
+            allow_test_failures and runner.returncode == 1
+        ):
             raise SystemExit(runner.returncode)
 
     files = analyze_coverage_data(
@@ -518,6 +582,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         action="store_true",
         help="Analyze an existing --coverage-data file without running pytest.",
     )
+    parser.add_argument(
+        "--allow-test-failures",
+        action="store_true",
+        help=(
+            "Still write coverage-gap artifacts when pytest exits with code 1 "
+            "(test failures), e.g. for merge-base runs against promoted scenarios."
+        ),
+    )
     args = parser.parse_args(argv)
 
     pytest_args = tuple(args.pytest_args) if args.pytest_args else DEFAULT_PYTEST_ARGS
@@ -531,6 +603,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         markdown_output=args.markdown_output,
         pytest_args=pytest_args,
         skip_run=args.skip_run,
+        allow_test_failures=args.allow_test_failures,
     )
     markdown = render_markdown(report)
     print(markdown)

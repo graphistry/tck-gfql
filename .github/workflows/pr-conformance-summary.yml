@@ -138,7 +138,8 @@ jobs:
             --pygraphistry-path "${{ github.workspace }}/pygraphistry-base" \
             --coverage-data build/pr-conformance-summary/.coverage.pygraphistry-base \
             --json-output build/pr-conformance-summary/base-coverage-gap-report.json \
-            --markdown-output build/pr-conformance-summary/base-coverage-gap-report.md
+            --markdown-output build/pr-conformance-summary/base-coverage-gap-report.md \
+            --allow-test-failures
           python -m tests.cypher_tck.coverage_gap_report \
             --checkout-dir "${{ github.workspace }}/head" \
             --pygraphistry-path "${{ github.workspace }}/pygraphistry-head" \
