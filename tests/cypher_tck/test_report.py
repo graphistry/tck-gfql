@@ -37,12 +37,6 @@ def test_match5_8_promotion_bookkeeping_is_resolved() -> None:
     assert "match5-8" in DIRECT_CYPHER_PROMOTION_ROW_KEYS
     assert "match5-8" not in DIRECT_CYPHER_NONVALIDATION_XFAIL_OUTCOME_BY_KEY
     assert "match5-8" not in debt_by_key
-    assert (
-        artifact["expected_error_counts"]["direct_cypher_nonvalidation_by_outcome"].get(
-            "success_matches_expected", 0
-        )
-        == 0
-    )
     assert manifest_entry == {
         "key": "match5-8",
         "support_status": "supported",
@@ -154,14 +148,14 @@ def test_build_report_includes_gap_priority_sections() -> None:
         in report
     )
     assert "Direct local Cypher non-validation triage samples:" in report
-    assert "- success_matches_expected:" not in report
+    assert "- success_matches_expected: 6" in report
     assert "expr-comparison2-5-1 (expressions/comparison)" not in report
     assert "expr-comparison2-6-2 (expressions/comparison)" not in report
     assert "expr-graph3-5 (expressions/graph)" not in report
     assert "expr-quantifier7-3-1 (expressions/quantifier)" not in report
     # the last wrong-row keys (expr-comparison2-6-3/-4,
     # usecase-countingsubgraphmatches1-2) were promoted with the pygraphistry
-    # 2026-08 stack; the non-validation debt buckets are now empty.
+    # 2026-08 stack; the wrong-row bucket remains empty.
     assert "- success_wrong_rows:" not in report
     assert "expr-comparison2-6-3 (expressions/comparison)" not in report
     assert "match5-8 (clauses/match)" not in report
@@ -176,7 +170,31 @@ def test_direct_cypher_nonvalidation_samples_are_stable_and_bounded() -> None:
         SCENARIOS, per_outcome=2
     )
 
-    assert samples == {}
+    assert samples == {
+        "success_matches_expected": [
+            "expr-aggregation6-1-1 (expressions/aggregation)",
+            "expr-aggregation6-1-2 (expressions/aggregation)",
+            "... 4 more",
+        ]
+    }
+
+
+def test_percentile_successes_are_pandas_direct_only() -> None:
+    keys = {f"expr-aggregation6-{kind}-{case}" for kind in (1, 2) for case in (1, 2, 3)}
+    assert DIRECT_CYPHER_NONVALIDATION_XFAIL_OUTCOME_BY_KEY == {
+        key: "success_matches_expected" for key in keys
+    }
+    artifact = report_module.build_json_artifact(generated_at="1970-01-01T00:00:00Z")
+    assert artifact["expected_error_counts"]["direct_cypher_nonvalidation_by_outcome"] == {
+        "success_matches_expected": 6
+    }
+    for key in keys:
+        scenario = _scenario(key)
+        assert scenario.status == "xfail"
+        assert scenario.gfql is not None
+        assert "target-expr-dsl" in scenario.tags
+        assert "cypher-string" not in scenario.tags
+        assert key not in DIRECT_CYPHER_PROMOTION_ROW_KEYS
 
 
 def test_live_direct_cypher_snapshot_sets_filter_stale_keys(monkeypatch) -> None:

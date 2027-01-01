@@ -2177,6 +2177,10 @@
       ]
     },
     {
+      "direct_cypher_debt": {
+        "outcome": "success_matches_expected",
+        "reason": "direct_cypher_nonvalidation:success_matches_expected"
+      },
       "implementation_status": "translated",
       "key": "expr-aggregation6-1-1",
       "ownership": "expression-long-tail",
@@ -2192,6 +2196,10 @@
       ]
     },
     {
+      "direct_cypher_debt": {
+        "outcome": "success_matches_expected",
+        "reason": "direct_cypher_nonvalidation:success_matches_expected"
+      },
       "implementation_status": "translated",
       "key": "expr-aggregation6-1-2",
       "ownership": "expression-long-tail",
@@ -2207,6 +2215,10 @@
       ]
     },
     {
+      "direct_cypher_debt": {
+        "outcome": "success_matches_expected",
+        "reason": "direct_cypher_nonvalidation:success_matches_expected"
+      },
       "implementation_status": "translated",
       "key": "expr-aggregation6-1-3",
       "ownership": "expression-long-tail",
@@ -2222,6 +2234,10 @@
       ]
     },
     {
+      "direct_cypher_debt": {
+        "outcome": "success_matches_expected",
+        "reason": "direct_cypher_nonvalidation:success_matches_expected"
+      },
       "implementation_status": "translated",
       "key": "expr-aggregation6-2-1",
       "ownership": "expression-long-tail",
@@ -2237,6 +2253,10 @@
       ]
     },
     {
+      "direct_cypher_debt": {
+        "outcome": "success_matches_expected",
+        "reason": "direct_cypher_nonvalidation:success_matches_expected"
+      },
       "implementation_status": "translated",
       "key": "expr-aggregation6-2-2",
       "ownership": "expression-long-tail",
@@ -2252,6 +2272,10 @@
       ]
     },
     {
+      "direct_cypher_debt": {
+        "outcome": "success_matches_expected",
+        "reason": "direct_cypher_nonvalidation:success_matches_expected"
+      },
       "implementation_status": "translated",
       "key": "expr-aggregation6-2-3",
       "ownership": "expression-long-tail",
