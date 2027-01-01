@@ -218,8 +218,14 @@ DIRECT_CYPHER_PROMOTED_FROM_XFAIL_MATCHES_EXPECTED_KEYS: Final[tuple[str, ...]] 
     "usecase-countingsubgraphmatches1-8",
 )
 DIRECT_CYPHER_XFAIL_MATCHES_EXPECTED_BASE_KEYS: Final[tuple[str, ...]] = (
-    # Empty after tck-gfql#142: all tracked success_matches_expected xfails
-    # are represented in the direct-Cypher row support snapshot.
+    # pandas direct Cypher only. Global scenario promotion would also
+    # require cuDF execution when TEST_CUDF is enabled.
+    "expr-aggregation6-1-1",
+    "expr-aggregation6-1-2",
+    "expr-aggregation6-1-3",
+    "expr-aggregation6-2-1",
+    "expr-aggregation6-2-2",
+    "expr-aggregation6-2-3",
 )
 DIRECT_CYPHER_XFAIL_MATCHES_EXPECTED_KEYS: Final[tuple[str, ...]] = (
     *DIRECT_CYPHER_XFAIL_MATCHES_EXPECTED_BASE_KEYS,
