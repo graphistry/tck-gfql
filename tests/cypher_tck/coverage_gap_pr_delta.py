@@ -139,6 +139,28 @@ def _source_refs(report: Mapping[str, Any]) -> Mapping[str, Any]:
     return source_refs if isinstance(source_refs, Mapping) else {}
 
 
+def _runner_failed_tests(report: Mapping[str, Any]) -> list[str]:
+    runner = report.get("runner", {})
+    if not isinstance(runner, Mapping):
+        return []
+    failed = runner.get("failed_tests", [])
+    if not isinstance(failed, Sequence) or isinstance(failed, (str, bytes)):
+        return []
+    return sorted({item for item in failed if isinstance(item, str) and item})
+
+
+def _runner_returncode(report: Mapping[str, Any]) -> int | None:
+    runner = report.get("runner", {})
+    if not isinstance(runner, Mapping):
+        return None
+    returncode = runner.get("returncode")
+    return (
+        returncode
+        if isinstance(returncode, int) and not isinstance(returncode, bool)
+        else None
+    )
+
+
 def build_delta(
     *,
     base_report: Mapping[str, Any] | None,
@@ -237,6 +259,14 @@ def build_delta(
             }
         )
 
+    base_failed_tests = _runner_failed_tests(base_report)
+    head_failed_tests = _runner_failed_tests(head_report)
+    promoted_tests = (
+        sorted(set(base_failed_tests) - set(head_failed_tests))
+        if _runner_returncode(head_report) == 0
+        else []
+    )
+
     return {
         "schema_version": SCHEMA_VERSION,
         "status": "ready",
@@ -259,7 +289,9 @@ def build_delta(
             "files_with_gains": sum(
                 1 for item in file_deltas if item["newly_covered_line_count"]
             ),
+            "promoted_test_count": len(promoted_tests),
         },
+        "promoted_tests": promoted_tests,
         "files": file_deltas,
     }
 
@@ -359,11 +391,20 @@ def render_markdown(delta: Mapping[str, Any]) -> str:
         )
         return "\n".join(lines)
 
+    promoted_tests = cast(Sequence[str], delta.get("promoted_tests", []))
     lines.extend(
         [
             f"- Touched priority files: `{counts.get('touched_priority_file_count', 0)}`",
             f"- Newly-uncovered executable lines: `{counts.get('newly_uncovered_line_count', 0)}`",
             f"- Newly-covered executable lines: `{counts.get('newly_covered_line_count', 0)}`",
+        ]
+    )
+    if promoted_tests:
+        lines.append(
+            f"- Promoted tests (failed on base, passed on head): `{len(promoted_tests)}`"
+        )
+    lines.extend(
+        [
             "",
             "## Priority File Deltas",
             "",
@@ -374,6 +415,12 @@ def render_markdown(delta: Mapping[str, Any]) -> str:
         lines.extend(_render_delta_table(files))
     else:
         lines.append("_No priority file deltas were produced._")
+    if promoted_tests:
+        lines.extend(["", "## Promoted Tests (Failed on Base, Passed on Head)", ""])
+        for test_id in promoted_tests[:20]:
+            lines.append(f"- `{test_id}`")
+        if len(promoted_tests) > 20:
+            lines.append(f"- `+{len(promoted_tests) - 20} more`")
     lines.extend(
         [
             "",
