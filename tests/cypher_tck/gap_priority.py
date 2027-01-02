@@ -7,12 +7,7 @@ from typing import Optional, Sequence, Tuple
 from tests.cypher_tck.models import Scenario
 
 
-SUPPORTED_SUBSET_AUDIT_KEYS: Tuple[str, ...] = (
-    "return6-6",
-    "return6-18",
-    "return6-19",
-    "return-orderby6-2",
-)
+SUPPORTED_SUBSET_AUDIT_KEYS: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -317,6 +312,12 @@ def build_priority_lane_summaries(
     scenarios: Sequence[Scenario],
 ) -> Tuple[PriorityLaneSummary, ...]:
     xfail_count = sum(1 for scenario in scenarios if scenario.status == "xfail")
+    supported_keys = {
+        scenario.key for scenario in scenarios if scenario.status == "supported"
+    }
+    supported_audit_keys = tuple(
+        key for key in SUPPORTED_SUBSET_AUDIT_KEYS if key in supported_keys
+    )
     summaries = [
         PriorityLaneSummary(
             definition=PriorityLaneDefinition(
@@ -334,9 +335,9 @@ def build_priority_lane_summaries(
             ),
             signal=(
                 f"adjacent supported scenarios under watch: "
-                f"{sum(1 for scenario in scenarios if scenario.key in SUPPORTED_SUBSET_AUDIT_KEYS)}"
+                f"{len(supported_audit_keys)}"
             ),
-            sample_keys=tuple(SUPPORTED_SUBSET_AUDIT_KEYS),
+            sample_keys=supported_audit_keys,
         ),
         PriorityLaneSummary(
             definition=_PRIMARY_FAMILY_BY_ID["grouped-match-aggregates"],

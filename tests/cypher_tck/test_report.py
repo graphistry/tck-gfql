@@ -1,9 +1,11 @@
 import json
 
+from tests.cypher_tck import gap_priority as gap_priority_module
 from tests.cypher_tck import report as report_module
 from tests.cypher_tck.capability_debt_manifest import build_manifest
 from tests.cypher_tck.direct_cypher_support import DIRECT_CYPHER_PROMOTION_ROW_KEYS
 from tests.cypher_tck.gap_priority import (
+    SUPPORTED_SUBSET_AUDIT_KEYS,
     build_primary_family_summaries,
     build_priority_lane_summaries,
     classify_primary_xfail_family,
@@ -130,6 +132,59 @@ def test_priority_lane_summaries_include_tracker_refs_and_samples() -> None:
     )
     assert "with-skip-limit1-2" in grouped.sample_keys
     assert grouped.signal.startswith("read-only relationship aggregate xfails:")
+
+
+def test_supported_subset_audit_keys_only_reference_supported_scenarios() -> None:
+    by_key = {scenario.key: scenario for scenario in SCENARIOS}
+    stale = [
+        key
+        for key in SUPPORTED_SUBSET_AUDIT_KEYS
+        if key not in by_key or by_key[key].status != "supported"
+    ]
+    assert stale == []
+
+    summaries = build_priority_lane_summaries(SCENARIOS)
+    audit_lane = next(
+        summary
+        for summary in summaries
+        if summary.definition.lane_id == "supported-subset-audit"
+    )
+    assert audit_lane.signal == (
+        f"adjacent supported scenarios under watch: {len(SUPPORTED_SUBSET_AUDIT_KEYS)}"
+    )
+    assert audit_lane.sample_keys == SUPPORTED_SUBSET_AUDIT_KEYS
+
+
+def test_supported_subset_audit_lane_filters_non_supported_keys(monkeypatch) -> None:
+    scenarios = [
+        _dummy_scenario("audit-supported", gfql=("match",), status="supported"),
+        _dummy_scenario("audit-xfail", gfql=None, status="xfail"),
+        _dummy_scenario("audit-skip", gfql=None, status="skip"),
+    ]
+    monkeypatch.setattr(
+        gap_priority_module,
+        "SUPPORTED_SUBSET_AUDIT_KEYS",
+        ("audit-supported", "audit-xfail", "audit-skip", "audit-missing"),
+    )
+
+    summaries = build_priority_lane_summaries(scenarios)
+    audit_lane = next(
+        summary
+        for summary in summaries
+        if summary.definition.lane_id == "supported-subset-audit"
+    )
+    assert audit_lane.signal == "adjacent supported scenarios under watch: 1"
+    assert audit_lane.sample_keys == ("audit-supported",)
+
+    monkeypatch.setattr(gap_priority_module, "SUPPORTED_SUBSET_AUDIT_KEYS", ())
+    empty_summaries = build_priority_lane_summaries(scenarios)
+    empty_audit_lane = next(
+        summary
+        for summary in empty_summaries
+        if summary.definition.lane_id == "supported-subset-audit"
+    )
+    assert empty_audit_lane.signal == "adjacent supported scenarios under watch: 0"
+    assert empty_audit_lane.sample_keys == ()
 
 
 def test_build_report_includes_gap_priority_sections() -> None:
